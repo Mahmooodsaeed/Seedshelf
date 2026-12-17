@@ -1,0 +1,36 @@
+{
+  "name": "seedshelf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A visual, poster-based alternative Web UI for qBittorrent: shelf and list views, TMDB posters, bulk actions, light/dark mode, works on phones. No build step.",
+  "keywords": [
+    "qbittorrent",
+    "qbittorrent-webui",
+    "alternative-webui",
+    "webui",
+    "torrent",
+    "bittorrent",
+    "tmdb",
+    "posters",
+    "media-library",
+    "self-hosted",
+    "dark-mode",
+    "vanilla-js"
+  ],
+  "homepage": "https://github.com/Mahmooodsaeed/seedshelf#readme",
+  "bugs": "https://github.com/Mahmooodsaeed/seedshelf/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mahmooodsaeed/seedshelf.git"
+  },
+  "license": "MIT",
+  "author": "Mahmood Saeed",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "screenshots": "node tools/screenshots.mjs"
+  }
+}

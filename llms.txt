@@ -1,0 +1,36 @@
+# SeedShelf
+
+> SeedShelf is a free, open-source (MIT) alternative Web UI for the qBittorrent BitTorrent client. It shows torrents as a poster grid ("shelf view", with movie and TV posters looked up from TMDB by torrent name) and as a sortable, multi-select list with bulk actions ("list view"). It is plain HTML, CSS and JavaScript with no dependencies and no build step, served directly by qBittorrent's "Use alternative WebUI" option. It works with qBittorrent 4.4+ and 5.x, on desktop and mobile, in light and dark mode.
+
+Key facts:
+
+- Install: download the repository, then in qBittorrent go to Tools → Options → Web UI, tick "Use alternative WebUI" and set "Files location" to the folder that contains `public` and `private`. For qbittorrent-nox/Docker, set `WebUI\AlternativeUIEnabled=true` and `WebUI\RootFolder=<path>` in qBittorrent.conf.
+- Posters are optional and need a free TMDB API key or read access token, entered in SeedShelf's Settings and stored only in the browser's localStorage. Magnet links and torrents contain no images; SeedShelf parses the torrent name (title, year, season/episode) and searches TMDB.
+- Non-video torrents (music, games, software, books) get generated covers with a type label.
+- Demo mode: run `node dev-server.mjs` and open `http://localhost:5178/?demo` for simulated torrents with built-in posters. No qBittorrent is needed.
+- Filters (each torrent is in exactly one): All, Downloading, Seeding, Paused, Problems. Sorting by date added, name, status, progress, download/upload speed, time left, size, ratio, queue position and availability.
+- List view supports checkbox multi-select, Shift-click ranges, Ctrl+A, and bulk resume, pause, recheck, set category and remove.
+- The details panel shows speeds, ETA, seeds/peers, availability, ratio, tracker, queue position, save path (with copy), a file list with per-file skip, category change, recheck, reannounce and copy magnet link.
+- Keyboard shortcuts: `/` search, `N` add, `V` switch view, `?` help; in the list, arrows, Space, Enter, Delete and Esc.
+- It uses qBittorrent Web API v2: `sync/maindata` for incremental updates, plus `torrents/start|stop` (falling back to `resume|pause` on 4.x), `delete`, `recheck`, `reannounce`, `setCategory`, `filePrio`, `files` and `add`.
+
+## Docs
+
+- [README](https://github.com/Mahmooodsaeed/seedshelf/blob/main/README.md): features, screenshots, install, posters, FAQ, troubleshooting
+- [Architecture](https://github.com/Mahmooodsaeed/seedshelf/blob/main/docs/ARCHITECTURE.md): file layout, how qBittorrent serves the alternative WebUI, the API calls, poster matching, caching and versioning
+- [Changelog](https://github.com/Mahmooodsaeed/seedshelf/blob/main/CHANGELOG.md): what's in each version
+- [Contributing](https://github.com/Mahmooodsaeed/seedshelf/blob/main/CONTRIBUTING.md): local development, demo mode, screenshots, version bumps
+
+## Source
+
+- [App page](https://github.com/Mahmooodsaeed/seedshelf/blob/main/private/index.html)
+- [Main script](https://github.com/Mahmooodsaeed/seedshelf/blob/main/public/assets/app.js): rendering, filters, list view, selection, dialogs, theme
+- [qBittorrent API wrapper](https://github.com/Mahmooodsaeed/seedshelf/blob/main/public/assets/api.js)
+- [Torrent name parser](https://github.com/Mahmooodsaeed/seedshelf/blob/main/public/assets/titles.js)
+- [TMDB poster lookup and cache](https://github.com/Mahmooodsaeed/seedshelf/blob/main/public/assets/posters.js)
+
+## Optional
+
+- [Screenshots](https://github.com/Mahmooodsaeed/seedshelf/tree/main/docs/screenshots)
+- [Screenshot generator](https://github.com/Mahmooodsaeed/seedshelf/blob/main/tools/screenshots.mjs)
+- [License (MIT)](https://github.com/Mahmooodsaeed/seedshelf/blob/main/LICENSE)
