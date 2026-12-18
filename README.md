@@ -7,12 +7,13 @@
 **A visual, poster-based Web UI for qBittorrent.**<br>
 Browse your torrents as a movie shelf, manage big queues in a fast list, and do it all from your phone.
 
-[Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Posters](#posters-optional-free) · [Demo](#try-it-without-qbittorrent) · [FAQ](#faq)
+[Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Posters](#posters-optional-free) · [Demo](#try-it-without-qbittorrent) · [FAQ](#faq) · [Support](#-support)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-8f80ff)
 ![qBittorrent 4.4+ and 5.x](https://img.shields.io/badge/qBittorrent-4.4%2B%20%7C%205.x-3ddc97)
 ![No build step](https://img.shields.io/badge/build-none-5ab8ff)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-f3b54a)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Patreon-6B4F3A?logo=patreon&logoColor=white)](https://www.patreon.com/Moodisaeed/posts/buy-me-coffee-177606544)
 
 <img src="docs/screenshots/shelf-dark.webp" alt="SeedShelf shelf view: poster cards for each torrent with status, progress, speed and time left" width="100%">
 
@@ -177,6 +178,12 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works and which qBit
 - **Posters don't load.** Use **Test** in Settings. If you've added custom HTTP headers in qBittorrent's Web UI options, make sure none of them is a `Content-Security-Policy` that blocks `image.tmdb.org` or `api.themoviedb.org`.
 - **"Can't reach qBittorrent".** qBittorrent was closed or restarted. The page reconnects on its own.
 - **"Display error: …"** is a SeedShelf bug, not a connection problem. Please [open an issue](https://github.com/Mahmooodsaeed/seedshelf/issues) with the message shown and your browser's console output.
+
+## ☕ Support
+
+If this saved you time, you can [buy me a coffee](https://www.patreon.com/Moodisaeed/posts/buy-me-coffee-177606544). It's a one-time tip on Patreon, no subscription.
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Patreon-6B4F3A?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/Moodisaeed/posts/buy-me-coffee-177606544)
 
 ## Credits
 
