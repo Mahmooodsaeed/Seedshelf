@@ -71,8 +71,8 @@ A 401 or 403 from any call reloads the page, and qBittorrent then serves the sig
 
 1. `titles.js` normalises the name: it strips the extension and `[group]` tags, turns dots and underscores into spaces, and finds `SxxEyy` / `1x02` / `Season N` / anime `- 12` episode markers, the release year (the last year before quality tags) and quality tags (`1080p`, `WEB-DL`, `x265`…). It then guesses the kind (movie, tv, music, game, software, book, other) from tokens and the file extension.
 2. For `movie` and `tv` only, `posters.js` searches TMDB: with the year first, then without it, then `search/multi`. It prefers an exact title match among the first results.
-3. Results (and misses, retried after 3 days) are cached by `kind|title|year` in `localStorage['shelf.posters.v1']`. Manual picks are stored per torrent hash.
-4. At most 3 requests run at once. A 401 stops all lookups and shows one warning.
+3. Results (and misses, retried after 3 days) are cached by `kind|title|year` in `localStorage['shelf.posters.v1']`. Manual picks are stored per torrent hash and survive **Clear poster cache**. Demo mode never writes to this cache.
+4. At most 3 requests run at once. A 401 stops all lookups and shows one warning. A rate limit (429), server error or lost connection pauses every lookup for at least 30 seconds (longer if TMDB sends `Retry-After`), and the title that failed waits 2 minutes.
 
 v3 API keys go in an `api_key` query parameter. v4 read access tokens (they start with `eyJ`) go in an `Authorization: Bearer` header.
 

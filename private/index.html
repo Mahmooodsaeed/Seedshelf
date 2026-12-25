@@ -11,21 +11,21 @@
   <!-- Apply the saved theme before first paint so the page never flashes the wrong colours. -->
   <script>(function(){var t='dark';try{var s=JSON.parse(localStorage.getItem('shelf.settings.v1')||'{}').theme||'dark';t=s==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):s;}catch(e){}document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name=theme-color]').content='#f2f1ee';})();</script>
   <title>SeedShelf · qBittorrent</title>
-  <link rel="icon" href="assets/favicon.svg?v=11" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=12" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <!-- qBittorrent caches scripts for 12h; this page is never cached, so the ?v= tags here
        force fresh copies. Bump the version whenever an asset changes. -->
-  <link rel="stylesheet" href="assets/app.css?v=11">
+  <link rel="stylesheet" href="assets/app.css?v=12">
   <script type="importmap">
     { "imports": {
-      "./assets/app.js": "./assets/app.js?v=11",
-      "./assets/api.js": "./assets/api.js?v=11",
-      "./assets/demo.js": "./assets/demo.js?v=11",
-      "./assets/titles.js": "./assets/titles.js?v=11",
-      "./assets/posters.js": "./assets/posters.js?v=11",
-      "./assets/icons.js": "./assets/icons.js?v=11"
+      "./assets/app.js": "./assets/app.js?v=12",
+      "./assets/api.js": "./assets/api.js?v=12",
+      "./assets/demo.js": "./assets/demo.js?v=12",
+      "./assets/titles.js": "./assets/titles.js?v=12",
+      "./assets/posters.js": "./assets/posters.js?v=12",
+      "./assets/icons.js": "./assets/icons.js?v=12"
     } }
   </script>
   <script type="module">import './assets/app.js';</script>

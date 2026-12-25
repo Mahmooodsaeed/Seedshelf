@@ -88,7 +88,7 @@ It's a folder of plain HTML, CSS and JavaScript. There's no server of its own, n
 
 ## Install
 
-1. **Download SeedShelf**: Code → Download ZIP, or `git clone https://github.com/Mahmooodsaeed/seedshelf.git`. Unzip it somewhere permanent, for example `C:\SeedShelf` or `/opt/seedshelf`.
+1. **Download SeedShelf**: get **Source code (zip)** from the [latest release](https://github.com/Mahmooodsaeed/seedshelf/releases/latest), or `git clone https://github.com/Mahmooodsaeed/seedshelf.git`. Unzip it somewhere permanent, for example `C:\SeedShelf` or `/opt/seedshelf`.
 2. In qBittorrent, open **Tools → Options → Web UI**.
 3. Tick **Web User Interface (Remote control)** and set a username and password.
 4. Tick **Use alternative WebUI** and set **Files location** to the SeedShelf folder, the one that *contains* `public` and `private`.

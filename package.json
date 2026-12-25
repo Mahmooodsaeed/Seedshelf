@@ -1,6 +1,6 @@
 {
   "name": "seedshelf",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A visual, poster-based alternative Web UI for qBittorrent: shelf and list views, TMDB posters, bulk actions, light/dark mode, works on phones. No build step.",
   "keywords": [

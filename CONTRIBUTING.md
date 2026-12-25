@@ -11,6 +11,8 @@ node dev-server.mjs
 - <http://localhost:5178/?demo>: the app with simulated torrents (no qBittorrent needed)
 - <http://localhost:5178/login?demo>: the sign-in page
 
+The preview server only answers this computer. To open it on a phone, start it with `HOST=0.0.0.0` and stop it when you're done.
+
 To test against a real qBittorrent, point its **Use alternative WebUI** folder at your checkout and reload its Web UI.
 
 ## Before you open a pull request

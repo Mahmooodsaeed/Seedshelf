@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 (2026-12-25)
+
+Bug fixes. If you run `dev-server.mjs` on Windows, please update: see the last item.
+
+- **Posters:** when TMDB is rate limiting, down or unreachable, lookups now pause instead of retrying hundreds of times a second.
+- **Posters:** titles in Japanese, Korean, Cyrillic, Arabic and other scripts, and titles with accents, now match exactly instead of taking an unrelated result.
+- **Posters:** "Clear poster cache" keeps posters you picked by hand.
+- **Names:** films with "Web", "Cam", "Uncut" or "Dual" in the title (*Madame Web*, *Uncut Gems*) are read correctly. Albums, single tracks and film sequels are no longer mistaken for anime episodes, and WEB-sourced FLAC albums are no longer shown as films.
+- **List view:** a poster that fails to load shows the type icon instead of a blank tile.
+- **Demo:** `.torrent` uploads and "Add paused" work, rechecks finish, and demo posters are no longer saved to the browser.
+- **Preview server (`dev-server.mjs`):** fixed a path traversal on Windows that could expose other files on the drive, stopped malformed URLs from crashing it, and limited it to this computer by default. qBittorrent itself was never affected.
+
 ## 1.0.0 (2026-12-17)
 
 First release.

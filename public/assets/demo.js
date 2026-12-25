@@ -69,6 +69,8 @@ seed.forEach(([name, size, progress, state, category, file], i) => {
   };
 });
 const filePrios = {};
+const template = { ...Object.values(torrents)[0], dlspeed: 0, upspeed: 0, availability: 1, downloaded: 0, amount_left: 2 * GB }; // base for added torrents
+const rechecks = new Map(); // hash -> { progress, state } to return to once the check is done
 
 let rid = 0, last = 0, sent = null;
 const server = { dl_info_speed: 0, up_info_speed: 0, free_space_on_disk: 412 * GB, connection_status: 'connected' };
@@ -77,7 +79,7 @@ function simulate() {
   const t = Date.now(), dt = last ? (t - last) / 1000 : 0;
   last = t;
   let down = 0, up = 0;
-  for (const x of Object.values(torrents)) {
+  for (const [hash, x] of Object.entries(torrents)) {
     const jitter = 0.7 + Math.random() * 0.6;
     if (x.state === 'downloading') {
       x.dlspeed = Math.round(6.5 * MB * jitter);
@@ -92,13 +94,24 @@ function simulate() {
       x.dlspeed = 0; x.upspeed = Math.round(420 * 1024 * jitter); x.num_leechs = 3;
       x.uploaded += x.upspeed * dt; x.ratio = x.uploaded / x.size;
     } else if (x.state === 'checkingDL') {
-      x.progress = Math.min(1, x.progress + dt * 0.01);
+      const back = rechecks.get(hash);
+      x.dlspeed = 0; x.upspeed = 0;
+      x.progress = Math.min(back ? back.progress : 1, x.progress + dt * (back ? 0.25 : 0.01));
+      if (x.progress >= (back ? back.progress : 1)) endCheck(hash);
     } else {
       x.dlspeed = 0; x.upspeed = 0;
     }
     down += x.dlspeed; up += x.upspeed;
   }
   server.dl_info_speed = down; server.up_info_speed = up;
+}
+
+// Finish (or interrupt) a check and put the torrent back where it was.
+function endCheck(hash) {
+  const x = torrents[hash], back = rechecks.get(hash);
+  rechecks.delete(hash);
+  if (back) x.progress = back.progress;
+  x.state = back ? back.state : 'uploading';
 }
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -148,20 +161,32 @@ export const demo = {
     for (const id of ids) prio[id] = Number(priority);
     return '';
   },
-  async start(hashes) { for (const h of hashes) { const x = torrents[h]; if (x) x.state = x.progress >= 1 ? 'uploading' : 'downloading'; } return ''; },
-  async stop(hashes) { for (const h of hashes) { const x = torrents[h]; if (x) x.state = x.progress >= 1 ? 'stoppedUP' : 'stoppedDL'; } return ''; },
+  async start(hashes) { for (const h of hashes) { const x = torrents[h]; if (!x) continue; if (rechecks.has(h)) endCheck(h); x.state = x.progress >= 1 ? 'uploading' : x.size > 0 ? 'downloading' : 'metaDL'; } return ''; },
+  async stop(hashes) { for (const h of hashes) { const x = torrents[h]; if (!x) continue; if (rechecks.has(h)) endCheck(h); x.state = x.progress >= 1 ? 'stoppedUP' : 'stoppedDL'; } return ''; },
   async remove(hashes) { for (const h of hashes) delete torrents[h]; return ''; },
-  async recheck(hashes) { for (const h of hashes) if (torrents[h]) torrents[h].state = 'checkingDL'; return ''; },
+  async recheck(hashes) {
+    for (const h of hashes) {
+      const x = torrents[h];
+      if (!x || !x.size || rechecks.has(h)) continue; // nothing to check yet, or already checking
+      const stopped = x.state.startsWith('stopped');
+      rechecks.set(h, { progress: x.progress, state: x.progress >= 1 ? (stopped ? 'stoppedUP' : 'uploading') : stopped ? 'stoppedDL' : 'downloading' });
+      x.state = 'checkingDL';
+      x.progress = 0;
+    }
+    return '';
+  },
   async reannounce() { return ''; },
   async setCategory(hashes, category) { for (const h of hashes) if (torrents[h]) torrents[h].category = category; return ''; },
   async add(fd) {
     const urls = String(fd.get('urls') || '').split('\n').map((s) => s.trim()).filter(Boolean);
-    for (const u of urls) {
-      const dn = /[?&]dn=([^&]+)/.exec(u);
-      const name = dn ? decodeURIComponent(dn[1].replace(/\+/g, ' ')) : 'New torrent ' + (Object.keys(torrents).length + 1);
+    const names = urls.map((u) => new URLSearchParams(u.split('?')[1]).get('dn'));
+    for (const f of fd.getAll('torrents')) names.push(f.name.replace(/\.torrent$/i, ''));
+    const paused = fd.get('stopped') === 'true';
+    for (const given of names) {
+      const name = given || 'New torrent ' + (Object.keys(torrents).length + 1);
       const hash = fakeHash(name + Math.random());
-      torrents[hash] = { ...Object.values(torrents)[0], name, size: 2 * GB, total_size: 2 * GB, progress: 0, state: 'metaDL', category: fd.get('category') || '', added_on: Math.floor(Date.now() / 1000), completion_on: -1, content_path: 'D:\\Downloads\\' + name, ratio: 0, uploaded: 0 };
-      setTimeout(() => { if (torrents[hash]) torrents[hash].state = 'downloading'; }, 2500);
+      torrents[hash] = { ...template, magnet_uri: `magnet:?xt=urn:btih:${hash}&dn=${encodeURIComponent(name)}`, name, size: 2 * GB, total_size: 2 * GB, progress: 0, state: paused ? 'stoppedDL' : 'metaDL', category: fd.get('category') || '', added_on: Math.floor(Date.now() / 1000), completion_on: -1, content_path: 'D:\\Downloads\\' + name, ratio: 0, uploaded: 0 };
+      setTimeout(() => { if (torrents[hash]?.state === 'metaDL') torrents[hash].state = 'downloading'; }, 2500);
     }
     return 'Ok.';
   },

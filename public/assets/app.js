@@ -729,9 +729,14 @@ $('#list-head').addEventListener('change', (e) => {
   for (const t of currentList) { if (e.target.checked) selected.add(t.hash); else selected.delete(t.hash); }
   syncSelectionUI();
 });
-// Swap broken thumbnails for the plain tile.
+// Swap broken thumbnails for the plain tile and its type icon.
 listBody.addEventListener('error', (e) => {
-  if (e.target.tagName === 'IMG') { e.target.parentElement?.classList.add('mini'); e.target.remove(); }
+  if (e.target.tagName !== 'IMG') return;
+  const thumb = e.target.closest('.thumb');
+  const t = torrents.get(e.target.closest('.lrow')?.dataset.hash);
+  if (!thumb || !t) return;
+  thumb.classList.add('mini');
+  thumb.innerHTML = icon(parseName(t.name, t.content_path).kind, 15);
 }, true);
 
 /* ---------- bulk bar ---------- */
@@ -827,7 +832,7 @@ function buildSheet() {
         <div><dt>Ratio</dt><dd data-k="ratio"></dd></div>
         <div><dt>Added</dt><dd data-k="added"></dd></div>
         <div><dt>Completed</dt><dd data-k="completed"></dd></div>
-        <div><dt>Category</dt><dd><select class="cat-select" aria-label="Category">${['', ...Object.keys(categories)].map((c) => `<option value="${esc(c)}" ${c === (t.category || '') ? 'selected' : ''}>${esc(c || 'None')}</option>`).join('')}</select></dd></div>
+        <div><dt>Category</dt><dd><select class="cat-select" aria-label="Category">${['', ...Object.keys(categories).sort((a, b) => a.localeCompare(b))].map((c) => `<option value="${esc(c)}" ${c === (t.category || '') ? 'selected' : ''}>${esc(c || 'None')}</option>`).join('')}</select></dd></div>
         <div><dt>Queue</dt><dd data-k="queue"></dd></div>
         <div><dt>Tracker</dt><dd data-k="tracker"></dd></div>
         <div class="wide path-cell"><dt>Saved to</dt><dd>
@@ -1150,7 +1155,7 @@ $('#set-size').addEventListener('click', (e) => {
   syncSettingsUI();
   rerenderAll();
 });
-$('#set-clear-cache').addEventListener('click', () => { posters.clearCache(); rerenderAll(); toast('Poster cache cleared'); });
+$('#set-clear-cache').addEventListener('click', () => { posters.clearCache(); rerenderAll(); toast('Poster cache cleared. Posters you picked yourself were kept.'); });
 $('#set-reset').addEventListener('click', () => {
   Object.assign(settings, DEFAULTS, { tmdbKey: settings.tmdbKey });
   saveSettings();
